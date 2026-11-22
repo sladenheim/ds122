@@ -36,15 +36,15 @@ project:
     - 27-priors.qmd
     - 28-mmse.qmd
     # - 28-poisson_processes.qmd
-    # - 29-bayesian_testing.qmd
+    - 29-probability_of_superiority.qmd
     # - 30-comparison.qmd          # older lecture (Dec 2025); current: 30-naive_bayes.qmd
     - 30-naive_bayes.qmd
     # - 31-classification.qmd      # older lecture (Nov 2025); current: 31-bandits.qmd
     - 31-bandits.qmd
+    - 32-monte_carlo.qmd
     # - 32-conjugate_priors_1.qmd
     # - 33-conjugate_priors_2.qmd
-    # - 34-monte_carlo.qmd         # older lecture (Dec 2025); current: 34-monte_carlo_simulations.qmd
-    # - 34-monte_carlo_simulations.qmd
+    # - 34-monte_carlo.qmd         # older lecture (Dec 2025); current: 32-monte_carlo.qmd
     # - 34-closing.qmd
     # - 35-mcmc_part1.qmd
     # - 36-mcmc_part2.qmd

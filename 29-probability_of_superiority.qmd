@@ -1,0 +1,312 @@
+---
+title: Probability of Superiority
+---
+
+```{python}
+#| echo: false
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import poisson, gamma
+from IPython.core.display import HTML
+```
+
+## Sports Analytics
+:::{style="font-size: .8em"}
+
+Modern sports analytics asks questions like:
+
+:::: {.columns}
+::: {.column width="55%"}
+* Which team creates more scoring opportunities?
+* Which player is more likely to score on a given possession?
+* Would Team A outperform Team B on a randomly chosen occasion?
+:::
+::: {.column width="45%"}
+<img src="images/superiority/sports_analytics.jpg" width=400/>
+:::
+::::
+
+Many of these questions can be addressed using a tool we will study today: __probability of superiority__.
+
+:::
+
+## Learning Objectives
+:::{style="font-size: .8em"}
+
+- Probability of superiority
+- Using a common distribution as a likelihood
+- Using an informative prior
+- Application of above concepts to the World Cup problem
+
+:::
+
+## The World Cup Problem
+:::{style="font-size: .8em"}
+
+:::{.center-text}
+<img src="images/poisson/france_croatia.jpg" width=550/>
+:::
+
+In the 2018 FIFA World Cup final, France defeated Croatia 4 goals to 2.
+
+__Question:__ How confident should we be that France is the better team?
+
+:::
+
+## Probability of Superiority
+:::{style="font-size: .8em"}
+
+:::{.center-text}
+<img src="images/superiority/dice.jpg" width=250/>
+:::
+
+__Example.__ Someone might ask "what is the probability that a six-sided die rolls a higher number than a four-sided die?" This would be the _**probability of superiority**_ of the six-sided die.
+
+If the first die rolls a 6, that would be higher than any outcome (1, 2, 3, or 4) for the second die. This happens 1/6 of the time.
+
+:::
+
+## Probability of Superiority
+:::{style="font-size: .8em"}
+
+__Example (continued).__ We can make a table for all possible outcomes:
+
+| Die 1 | Die 2 < Die 1 | Probability |
+|-------|---------------|-------------|
+| 6 | 1, 2, 3, 4 | $1/6 \cdot 1$ |
+| 5 | 1, 2, 3, 4 | $1/6 \cdot 1$ |
+| 4 | 1, 2, 3 | $1/6 \cdot 3/4$ |
+| 3 | 1, 2 | $1/6 \cdot 1/2$ |
+| 2 | 1 | $1/6 \cdot 1/4$ |
+| 1 | no values | $1/6 \cdot 0$ |
+
+:::
+
+## Probability of Superiority
+:::{style="font-size: .8em"}
+
+__Example (continued).__ If we take the sum of those probabilities we get the __probability of superiority__ of a six-sided die over a four-sided die:
+
+$$1/6\,(1 + 1 + 3/4 + 1/2 + 1/4) = 7/12.$$
+
+```{python}
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label">Probability of Superiority</span>
+        <p>
+         Let \(X\) and \(Y\) be discrete random variables. The probability of superiority of \(X\) over \(Y\) is given by
+         $$p = \sum_{x=-\infty}^{\infty} \sum_{y < x} p(x)\, p(y).$$
+        </p>
+    </div>
+    """
+display(HTML(generate_html()))
+```
+
+:::
+
+## Modeling Soccer Goals
+:::{style="font-size: .8em"}
+
+__Assumptions about goals in soccer games:__
+
+* Discrete events (0, 1, 2, 3... goals) that occur over a fixed time interval (90 minutes) and can happen at any moment during the game.
+* Each goal happens independently of others.
+* Teams have a characteristic scoring rate $\lambda$ ("goals per game").
+
+The goal-scoring rate allows us to quantify our question:
+
+_How confident should we be that France is the better team?_
+
+:::
+
+## Modeling Soccer Goals
+:::{style="font-size: .8em"}
+
+If there is a high probability that France's scoring rate exceeds Croatia's, then we can be fairly confident that France is the better team.
+
+In other words, to answer our question, we are going to
+
+* compute the posterior distribution of France's scoring rate,
+* compute the posterior distribution of Croatia's scoring rate, and
+* find the probability of superiority of France's scoring rate over that of Croatia.
+
+To find the posterior distributions for both teams, we need to define our hypotheses, priors, and likelihoods, and perform a Bayes update. Let's start with the hypotheses and likelihoods.
+
+:::
+
+## Modeling Soccer Games
+:::{style="font-size: .8em"}
+
+__Hypotheses:__ For each team, the hypotheses are going to be the goal scoring rates $\lambda$'s. For example, we can consider the following hypotheses ranging from 0 to 10:
+
+$$0,\ 0.1,\ 0.2, \ldots, 9.9,\ 10.$$
+
+<br>
+
+__Likelihood:__ Recall that the Poisson distribution arises from a Poisson process, which models the number of independent events occurring in fixed intervals at a constant average rate. The assumptions about goals in soccer games allow us to __use the Poisson distribution as the likelihood__ for our model.
+
+:::
+
+## Likelihood
+:::{style="font-size: .8em"}
+
+In Unit 1, we said that random variable $X$ has a Poisson distribution with parameter $\lambda > 0$ if it has a discrete distribution with
+
+$$P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \quad k = 0, 1, 2, \ldots$$
+
+We will assume each team's total score follows a Poisson distribution.
+
+For example, if a team averages $\lambda = 2$ goals per game, the probability they score exactly 4 goals is
+
+$$P[k = 4] = \frac{2^4 e^{-2}}{4!} = \frac{16 \times 0.135}{24} \approx 0.09.$$
+
+:::
+
+## Prior
+:::{style="font-size: .8em"}
+
+If you have ever seen a soccer game, you have some information about $\lambda$.
+
+* The goal scoring rate cannot be negative.
+* In rare cases, a team might score more than 5 goals, but they almost never score more than 10.
+* Using data from previous World Cups, we can estimate that each team scores about 1.4 goals per game, on average. For a good team against a bad one, we expect $\lambda$ to be higher. For a bad team against a good one, we expect it to be lower.
+
+This behavior can be modeled well using a __gamma distribution__, a two-parameter family of distributions that is supported on the non-negative real line and decays rapidly.
+
+:::
+
+## Prior
+:::{style="font-size: .8em"}
+
+```{python}
+lams = np.arange(0, 10, 0.1)
+gamma_vals = gamma.pdf(lams, 1.4)
+prior = pd.DataFrame({'lams': lams, 'probs': gamma_vals / gamma_vals.sum()})
+```
+
+:::{.center-text}
+```{python}
+plt.figure(figsize=(8, 4.5))
+plt.plot(prior['lams'], prior['probs'], color='gray', lw=3)
+plt.xlabel('Goal Scoring Rate $\\lambda$', size=16)
+plt.ylabel('Probability', size=16)
+plt.xticks(fontsize=14)
+plt.yticks(fontsize=14);
+```
+:::
+
+Of course, different people might choose different priors, but the gamma distribution is a reasonable choice.
+
+:::
+
+## Update
+:::{style="font-size: .8em"}
+
+The posterior is just the prior times the likelihood (normalized). We can find the posteriors for France and Croatia using our standard update function.
+
+```{python}
+def likelihood_poisson(lams, data):
+    '''Returns the likelihood of seeing data goals for each goal scoring rate'''
+    return poisson.pmf(data, lams)
+
+def update(distribution, likelihood):
+    '''Our standard Bayesian update function'''
+    distribution['probs'] = distribution['probs'] * likelihood
+    prob_data = distribution['probs'].sum()
+    distribution['probs'] = distribution['probs'] / prob_data
+    return distribution
+
+france = prior.copy()
+update(france, likelihood_poisson(france['lams'], 4))
+croatia = prior.copy()
+update(croatia, likelihood_poisson(croatia['lams'], 2));
+```
+
+:::{.center-text}
+```{python}
+plt.figure(figsize=(8, 4.5))
+plt.plot(prior['lams'], prior['probs'], color='gray', lw=3, label='Prior')
+plt.plot(france['lams'], france['probs'], color='red', lw=3, label='France Posterior')
+plt.plot(croatia['lams'], croatia['probs'], color='blue', lw=3, label='Croatia Posterior')
+plt.legend(fontsize=14, loc='best')
+plt.xlabel('Goal Scoring Rate $\\lambda$', size=16)
+plt.ylabel('Probability', size=16)
+plt.xticks(fontsize=14)
+plt.yticks(fontsize=14);
+```
+:::
+
+:::
+
+## Probability of Superiority
+:::{style="font-size: .8em"}
+
+Computing the probability of superiority for the posterior distributions of the French and Croatian goal-scoring rates is impractical to do by hand, but it can be computed efficiently using code.
+
+```{python}
+#| echo: true
+def prob_of_s(dist1, dist2):
+    """Compute the probability of superiority."""
+    total = 0
+    for index1, row1 in dist1.iterrows():
+        for index2, row2 in dist2.iterrows():
+            if row1['lams'] > row2['lams']:
+                total += row1['probs'] * row2['probs']
+    return total
+
+prob_of_s(france, croatia)
+```
+
+Hence, on the basis of one game, we have moderate confidence of about 75% that France is actually the better team.
+
+:::
+
+## Group Question 1
+:::{style="font-size: .8em"}
+
+```{python}
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+   Compute the probability of superiority of a fair four-sided die over a fair six-sided die.
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+    """
+display(HTML(generate_html()))
+```
+
+:::
+
+## Group Question 2
+:::{style="font-size: .8em"}
+
+```{python}
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+   Let \(X\) and \(Y\) be discrete random variables. \(X\) is uniformly distributed and can assume values \(1, 2, 3,\) and \(4\). \(Y\) is also uniformly distributed and assumes only two values: \(-1\) and \(2\). Compute the probability of superiority of \(X\) over \(Y\).
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+    """
+display(HTML(generate_html()))
+```
+
+:::
