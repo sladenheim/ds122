@@ -19,19 +19,19 @@ def update(distribution, likelihood):
 
 ```
 
-## Spam Detection
+## Spam Detection {.scrollable}
 
 :::{style="font-size: .8em"}
 :::{.center-text}
-<img src="images/classification/spam.png" width=350/>
+<img src="images/classification/spam.png" width="350"/>
 :::
 
 - Naive Bayes classifies emails by estimating how likely they are to be spam. 
 - It relies on a bag‑of‑words representation, treating each email as a collection of independent words.
-- It has above 95% accuracy.
+- It typically achieves over 95% accuracy.
 :::
 
-## Learning Objectives
+## Learning Objectives {.scrollable}
 :::{style="font-size: .8em"}
 
 - Naive Bayes
@@ -43,7 +43,7 @@ def update(distribution, likelihood):
 :::
 
 
-## Penguin Classification
+## Penguin Classification {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -62,17 +62,17 @@ A dataset on 344 penguins contains information on
 try:
     from palmerpenguins import load_penguins
     df = load_penguins()
-    # Rename columns to match our convention
-    df = df.rename(columns={
-        'flipper_length_mm': 'Flipper Length (mm)',
-        'bill_length_mm': 'Culmen Length (mm)',
-        'species': 'Species'
-    })
-    df['Species'] = df['Species'].str.capitalize()
 except ImportError:
     # Fallback: load from local CSV if palmerpenguins not installed
     df = pd.read_csv('images/classification/penguins.csv')
-    df['Species'] = df['Species'].str.split(' ').str[0]
+
+# Rename columns to match our convention
+df = df.rename(columns={
+    'flipper_length_mm': 'Flipper Length (mm)',
+    'bill_length_mm': 'Culmen Length (mm)',
+    'species': 'Species'
+})
+df['Species'] = df['Species'].str.capitalize()
 
 # Show first few rows
 df[['Species', 'Flipper Length (mm)', 'Culmen Length (mm)']].head(3)
@@ -80,7 +80,7 @@ df[['Species', 'Flipper Length (mm)', 'Culmen Length (mm)']].head(3)
 
 :::
 
-## Penguin Classification
+## Penguin Classification {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -102,7 +102,7 @@ __Question__: Classify a penguin with a flipper length of 193 mm and a culmen 
 
 :::
 
-## Visualizing the Data
+## Visualizing the Data {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -139,7 +139,7 @@ plt.show()
 <span style="color:rgb(1, 180, 180);">What do we observe about this dataset?</span>
 :::
 
-## The Bayesian Approach
+## The Bayesian Approach {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -151,8 +151,9 @@ plt.show()
 
 
 3. **Likelihood:** How likely is the observed data under each hypothesis?
-   - P(flipper length = 193 mm | Adélie)
-   - P(culmen length = 48 mm | Chinstrap)
+   - $f(\text{flipper length} = 193 \text{ mm} \mid \text{Adélie})$
+   - $f(\text{culmen length} = 48 \text{ mm} \mid \text{Chinstrap})$
+   - (For continuous data, the likelihood is a density value $f$, not a probability.)
    - etc.
 
 
@@ -164,7 +165,7 @@ plt.show()
 
 :::
 
-##  Prior
+## Prior {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -194,7 +195,7 @@ display(HTML(html_content))
 
 :::
 
-## Likelihood
+## Likelihood {.scrollable}
 
 :::{style="font-size: .8em"}
 - Assume that both flipper length and culmen length are normally distributed
@@ -231,7 +232,7 @@ display(HTML(html_content))
 :::
 
 
-## Likelihood
+## Likelihood {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -276,7 +277,7 @@ plt.show()
 ```
 :::
 
-## Likelihood
+## Likelihood {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -297,7 +298,7 @@ likelihood_df
 ```
 
 
-Adélie and Chinstrap are most likely, Gentoo is very unlikely!
+Adélie and Chinstrap are the most likely; Gentoo is very unlikely!
 
 ```{python}
 from IPython.core.display import HTML
@@ -316,7 +317,7 @@ display(HTML(html_content))
 
 :::
 
-## Bayesian Update
+## Bayesian Update {.scrollable}
 
 :::{style="font-size: .8em"}
 Apply Bayes' theorem to get the posterior:
@@ -344,11 +345,11 @@ update_table
 Flipper length alone doesn't distinguish Adélie from Chinstrap well.
 :::
 
-## Bayesian Update
+## Bayesian Update {.scrollable}
 
 :::{style="font-size: .8em"}
 
-Let's include  the culmen length.
+Let's include the culmen length.
 
 _**Key idea:**_ The posterior becomes the prior for the second update!
 <br><br>
@@ -386,7 +387,7 @@ The _**MAP estimate**_: the new penguin is a Chinstrap!
 
 :::
 
-## The "Naive" Assumption
+## The "Naive" Assumption {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -396,7 +397,7 @@ We just used two features _**separately**_:
 2. Updated based on culmen length
 
 
-_**This assumes:**_ Flipper length and culmen length are _**independent**_ 
+_**This assumes:**_ Flipper length and culmen length are _**independent given the species**_
 
 <!-- $$P(\text{Flipper}, \text{Culmen} \mid \text{Species}) = P(\text{Flipper} \mid \text{Species}) \cdot P(\text{Culmen} \mid \text{Species})$$ -->
 
@@ -412,10 +413,10 @@ _**What happens if we don't make this assumption?**_
 
 :::
 
-## Less "Naive" Bayes
+## Less "Naive" Bayes {.scrollable}
 
 :::{style="font-size: .8em"}
-The independence assumption can be avoided by using the multivariate normal distribution (outside the scope of this class). However, the result remains approximately the same.
+The independence assumption can be avoided by using the multivariate normal distribution (outside the scope of this class). However, the accuracy remains about the same.
 
 - Naive Bayes accuracy: _**94.7%**_
 - Multivariate Normal accuracy: _**95.3%**_
@@ -423,7 +424,7 @@ The independence assumption can be avoided by using the multivariate normal dist
 _**Conclusion**_: Multivariate normal computation is considerably more involved, but it offers only a slight improvement in accuracy.
 :::
 
-## Empirical Bayes
+## Empirical Bayes {.scrollable}
 
 :::{style="font-size: .8em"}
 
@@ -451,7 +452,7 @@ _**The controversy:**_ The same data is used to set the prior and the likelihood
 
 :::
 
-## Group Question 1
+## Group Question 1 {.scrollable}
 :::{style="font-size: .8em"}
 
 ```{python}
@@ -462,10 +463,8 @@ def generate_html():
     <div class="blue-box">
         <p>
 You are building an email classifier to distinguish between work emails and personal emails based on word usage. The classifier focuses only on words included in the email. You've analyzed your inbox and found:
-
- <p><l start="*">
+        </p>
         <ul>
-           
             <li>60% of emails are work-related, 40% are personal </li>
  <li> The word "meeting" appears in 50% of work emails and 10% of personal emails </li>
 <li> The word "urgent" appears in 30% of work emails and 5% of personal emails </li>
@@ -473,7 +472,6 @@ You are building an email classifier to distinguish between work emails and pers
 </li>
 
         </ul>
-</p>
 
     </div>
     """
@@ -483,7 +481,7 @@ display(HTML(html_content))
 :::
 
 
-## Group Question 1
+## Group Question 1 {.scrollable}
 :::{style="font-size: .8em"}
 
 ```{python}
@@ -503,4 +501,17 @@ You receive an email containing the words "meeting" and "dinner." Using Naive Ba
 html_content = generate_html()
 display(HTML(html_content))
 ```
+:::
+
+:::{.notes}
+**Solution**: The classifier uses only the words that appear ("meeting" and "dinner"), and Naive Bayes treats them as independent given the class.
+
+| Class | Prior | $P(\text{meeting} \mid \cdot)$ | $P(\text{dinner} \mid \cdot)$ | Unnorm. post. | Posterior |
+|---|---|---|---|---|---|
+| Work | 0.6 | 0.5 | 0.05 | 0.015 | 0.652 |
+| Personal | 0.4 | 0.1 | 0.20 | 0.008 | 0.348 |
+
+$$P(\text{Work} \mid \text{meeting}, \text{dinner}) = \frac{0.015}{0.015 + 0.008} = \frac{15}{23} \approx 0.652.$$
+
+The MAP classification is **work**.
 :::
