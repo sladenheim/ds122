@@ -7,8 +7,7 @@ title: Bayesian Bandits
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.stats import binom, randint
-from IPython.core.display import HTML
+from IPython.display import HTML, display
 from collections import Counter
 
 def update(distribution, likelihood):
@@ -60,7 +59,7 @@ _**Dilemma**_: When do you stop "exploring" and start "exploiting" your favorite
     - Explore and exploit
     - Bayesian approach for 1 slot machine
     - Thompson sampling
-- Application to the 4-slot-machines problem
+- Application to the 4-slot-machine problem
 
 :::
 
@@ -82,7 +81,7 @@ _**Dilemma**_: When do you stop "exploring" and start "exploiting" your favorite
 ## Explore and Exploit
 :::{style="font-size: .8em"}
 
-_**Strategy A (Aggressive Exploit)**_
+_**Strategy A (Pure Explore)**_
 
 - Play each machine 125 times.
 
@@ -93,18 +92,24 @@ _**Strategy B (Short Explore then Exploit)**_
 - Play the selected machine for the remaining 480 plays.
 
 ```{python}
-from IPython.core.display import HTML
-
 def generate_html():
     return r"""
     <div class="blue-box">
         <p>
-   What strategy would you prefer and why? 
+   What strategy would you prefer and why?</p>
     </div>
     """
 html_content = generate_html()
 display(HTML(html_content))
 ```
+:::
+
+:::{.notes}
+**Answer:** Neither strategy is ideal?
+
+Explore: choosing a play to learn about a machine (gain information to help you make better choices later). Cost to exploring
+
+Exploit: use what you've learned to choose the next play
 :::
 
 
@@ -229,13 +234,13 @@ The posterior shifts toward low win probabilities. This looks like a bad machine
 
 We will need 4 Bayes tables, one for each machine. 
 
-See jupyter notebook for an interactive demo.
+See Jupyter notebook for an interactive demo.
 
 :::
 
 ## Thompson Sampling
 :::{style="font-size: .8em"}
-Thompson sampling uses Bayesian statistics to make optimal decisions for the Bayesian bandits that combines exploration with explotation.
+Thompson sampling is a Bayesian strategy for the bandit problem that balances exploration and exploitation.
 
 :::{.center-text}
 <img src="images/bayesian_testing/thompson_octopus.png" width=500/>
@@ -287,7 +292,7 @@ for i, pmf in enumerate(beliefs):
     axes[i].tick_params(axis='both', labelsize=11)
     axes[i].set_ylim(0, 0.011)
 plt.tight_layout();
-plt.suptitle(f'Steps 1: Uniform Priors',
+plt.suptitle('Step 1: Uniform Priors',
             fontsize=16, weight='bold', y=1.02);
 ```
 
@@ -314,7 +319,7 @@ for i, pmf in enumerate(beliefs_demo):
 
     title = f'Machine {i}'
     if i == chosen_machine:
-        title += f'\n**CHOSEN** (p̃={samples[i]:.2f})'
+        title += f'\nCHOSEN (p̃={samples[i]:.2f})'
         axes[i].set_title(title, size=14, weight='bold', color='red')
     else:
         title += f'\n(p̃={samples[i]:.2f})'
@@ -344,12 +349,11 @@ counter_demo[chosen_machine] += 1
 fig, axes = plt.subplots(1, 4, figsize=(14, 2.5))
 for i, pmf in enumerate(beliefs_demo):
     pmf.plot(ax=axes[i], lw=3, legend=False,
-            color='red' if i == chosen_machine else BLUE,
-            alpha=1 if i == chosen_machine else 1)
+            color='red' if i == chosen_machine else BLUE)
 
     title = f'Machine {i}'
     if i == chosen_machine:
-        title += f'\n**UPDATED** (1 play)'
+        title += '\nUPDATED (1 play)'
         axes[i].set_title(title, size=14, weight='bold', color='red')
     else:
         axes[i].set_title(title, size=14)
@@ -357,6 +361,7 @@ for i, pmf in enumerate(beliefs_demo):
     axes[i].set_xlabel('Win Probability (p)', size=12)
     axes[i].set_ylabel('Probability', size=12)
     axes[i].tick_params(axis='both', labelsize=11)
+    axes[i].set_ylim(0, max(0.011, 1.1 * pmf['probs'].max()))
 plt.tight_layout()
 plt.suptitle(f'Steps 4-5: Play and Update Machine {chosen_machine}: Result = {outcome_1}',
             fontsize=16, weight='bold', y=1.02);
@@ -380,7 +385,7 @@ for i, pmf in enumerate(beliefs_demo):
 
     title = f'Machine {i}'
     if i == chosen_machine_2:
-        title += f'\n**CHOSEN** (p̃={samples_2[i]:.2f})'
+        title += f'\nCHOSEN (p̃={samples_2[i]:.2f})'
         axes[i].set_title(title, size=14, weight='bold', color='red')
     else:
         title += f'\n(p̃={samples_2[i]:.2f})'
@@ -389,6 +394,7 @@ for i, pmf in enumerate(beliefs_demo):
     axes[i].set_xlabel('Win Probability (p)', size=12)
     axes[i].set_ylabel('Probability', size=12)
     axes[i].tick_params(axis='both', labelsize=11)
+    axes[i].set_ylim(0, max(0.011, 1.1 * pmf['probs'].max()))
 plt.tight_layout()
 plt.suptitle(f'Steps 6 and 3: Sample and Select Machine {chosen_machine_2}',
             fontsize=16, weight='bold', y=1.02);
@@ -410,8 +416,7 @@ counter_demo[chosen_machine_2] += 1
 fig, axes = plt.subplots(1, 4, figsize=(14, 2.5))
 for i, pmf in enumerate(beliefs_demo):
     pmf.plot(ax=axes[i], lw=3, legend=False,
-            color='red' if i == chosen_machine_2 else BLUE,
-            alpha=1 if i == chosen_machine_2 else 1)
+            color='red' if i == chosen_machine_2 else BLUE)
 
     title = f'Machine {i}'
     plays = counter_demo.get(i, 0)
@@ -425,6 +430,7 @@ for i, pmf in enumerate(beliefs_demo):
     axes[i].set_xlabel('Win Probability (p)', size=12)
     axes[i].set_ylabel('Probability', size=12)
     axes[i].tick_params(axis='both', labelsize=11)
+    axes[i].set_ylim(0, max(0.011, 1.1 * pmf['probs'].max()))
 plt.tight_layout()
 plt.suptitle(f'Steps 4-5: Play and Update Machine {chosen_machine_2}: Result = {outcome_2}',
             fontsize=16, weight='bold', y=1.02);
@@ -443,10 +449,12 @@ for _ in range(8):
 fig, axes = plt.subplots(1, 4, figsize=(14, 2.5))
 for i, pmf in enumerate(beliefs_demo):
     pmf.plot(ax=axes[i], lw=3, legend=False, color=BLUE)
-    axes[i].set_title(f'Machine {i} \n{counter_demo.get(i, 0)} plays', size=14)
+    n = counter_demo.get(i, 0)
+    axes[i].set_title(f'Machine {i}\n{n} play{"" if n == 1 else "s"}', size=14)
     axes[i].set_xlabel('Win Probability (p)', size=12)
     axes[i].set_ylabel('Probability', size=12)
     axes[i].tick_params(axis='both', labelsize=11)
+    axes[i].set_ylim(0, max(0.011, 1.1 * pmf['probs'].max()))
 plt.tight_layout()
 plt.suptitle('After 10 plays',
             fontsize=16, weight='bold', y=1.02);
@@ -461,6 +469,7 @@ plt.suptitle('After 10 plays',
 ```{python}
 #| echo: false
 # Reset beliefs and counter
+np.random.seed(25)  # For reproducibility
 beliefs = [p_prior.copy() for i in range(4)]
 counter = Counter()
 play_sequence = []
@@ -561,19 +570,21 @@ plt.tight_layout();
 ```
 
 ```{python}
-from IPython.core.display import HTML
-
 def generate_html():
     return r"""
     <div class="blue-box">
         <p>
 During Thompson sampling with 3 slot machines, the above posterior distributions are obtained. Based on these distributions, which machine is most likely to produce the highest sampled win probability in the next sampling step?
-        
+</p>
     </div>
     """
 html_content = generate_html()
 display(HTML(html_content))
 ```
+:::
+
+:::{.notes}
+**Answer: Machine B**. More area under the right part of the distribution.
 :::
 
 
