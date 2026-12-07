@@ -1,0 +1,969 @@
+---
+title: Review - Final Exam
+format:
+  revealjs:
+    scrollable: true
+---
+
+## What Have We Talked About?
+:::{style="font-size: .8em"}
+
+ - The fundamentals of probability
+ - The difference between frequentist and Bayesian points of view on probability and statistics
+ - Markov chains and hidden Markov models
+ - The use of statistics in the real world
+
+:::{.columns}
+
+::: {.column width="50%"}
+
+:::{.center-text}
+<img src="images/intro/Coin_toss.jpg" width=450/>
+:::
+
+:::
+
+::: {.column width="50%"}
+
+:::{.center-text}
+<img src="images/intro/NBA_Finals_2026.jpeg" width=450/>
+:::
+
+:::
+:::
+
+:::
+
+## Real-Life Applications
+:::{style="font-size: .8em"}
+:::{.center-text}
+<img src="images/closing/teaser_problems.png" width=900/>
+:::
+
+:::
+
+## Practice Makes It Click
+:::{style="font-size: .8em"}
+
+
+:::{.columns}
+::: {.column width="40%"}
+
+We strengthened our understanding by solving problems 
+
+- throughout the lecture 
+- as group questions
+- in homework assignments
+- during discussions
+- in exams
+
+:::
+::: {.column width="60%"}
+
+:::{.center-text}
+<img src="images/axioms of probability/Holly_Leaves.png" width=600/>
+:::
+
+:::
+:::
+
+:::
+
+
+## Considered Problems
+:::{style="font-size: .8em"}
+
+
+:::{.columns}
+::: {.column width="30%"}
+
+:::{.center-text}
+<img src="images/intro/World_cup_thropy.png" width=180/>
+:::
+
+:::
+::: {.column width="70%"}
+
+1. How can we determine whether one soccer team is significantly better than another?
+
+:::
+:::
+
+:::{.columns}
+::: {.column width="70%"}
+
+2. How did a group of MIT students crack the Massachusetts State Lottery?
+
+:::
+::: {.column width="30%"}
+
+:::{.center-text}
+<img src="images/intro/MA_lottery_logo.png" width=300/>
+:::
+
+:::
+:::
+
+:::
+
+## Considered Problems
+:::{style="font-size: .8em"}
+
+3. How can we accurately assign word classes to a body of text?
+
+:::{.center-text}
+<img src="images/intro/POS_example.png" width=600/>
+::: 
+
+4. How can we estimate the total number of episodes in a show after watching just one?
+
+:::{.center-text}
+<img src="images/intro/Netflix.png" width=400/>
+::: 
+
+:::
+
+## Course Evaluations
+:::{style="font-size: .8em"}
+
+Please submit your course evaluations:
+
+- For Prof. Ladenheim, CDS DS 122 A1 - Foundations of Data Science 3 (Lecture)
+
+- For Matthew Shumway or Xinyi (Selena) Hu, CDS DS 122 A2-A5 - Foundations of Data Science Three (Discussion)
+
+<br>
+Your feedback is valuable to us and does help improve the course!
+:::
+
+
+## Exam Setup
+
+1. Friday December 18, 12:00-2:00PM, CGS 511
+1. Practice exam: instructions, formula sheet, z-table
+1. 8 free response questions
+1. 10 multiple choice questions
+1. No coding question
+4. Calculators allowed but NOT provided (no symbolic math)
+1. **NO PHONES**
+
+## Topics to study
+
+### Unit 1: Probability
+
+:::: {.incremental}
+- Sample spaces
+- Axioms of probability
+- Distributions
+- Joint distributions & limit theorems
+- Expectation, Variance, Covariance
+::::
+
+---
+
+### Unit 2: Markov Models
+
+:::: {.incremental}
+- Markov Chains
+- Convergence of Markov Chains
+- Hidden Markov Models (Viterbi)
+::::
+
+---
+
+### Unit 3: Frequentist Statistics
+
+:::: {.incremental}
+- Parameter estimation
+    - Maximum likelihood estimation
+    - Method of Moments Estimation
+    - Confidence intervals
+::::
+
+---
+
+### Unit 4: Bayesian Statistics
+
+:::: {.incremental}
+- Parameter Estimation
+    - MAP
+    - MMSE
+- Probability of Superiority
+- Naive Bayes
+- Bayesian Bandits
+::::
+
+## Unit 1: Important Concepts
+
+- Events, unions, intersections, complements; **disjoint vs. independent** events
+- The axioms of probability
+- Conditional Probability
+- Bayes' rule 
+- Expectation, Variance, and Covariance formulas
+
+---
+
+- Discrete random variables: PMF, expected value, variance
+- Continuous random variables: PDF, CDF, computing probabilities by integration
+- Know how to use the formula sheet; you do not need to memorize these formulas.
+
+## Unit 1: Important Formulas
+
+:::{style="font-size: .65em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Axioms of Probability </span>
+        <p>
+        <b>Axiom 1</b>: \(\small 0 \leq P(A) \leq 1\) for every event \(\small A\). &nbsp;
+        <b>Axiom 2</b>: \(\small P(\Omega) = 1\). &nbsp;
+        <b>Axiom 3</b>: if \(\small A_1, A_2, \dots\) are disjoint, then \(\small P(A_1 \cup A_2 \cup \dots) = P(A_1) + P(A_2) + \dots\)<br>
+        <b>Consequences</b>: \(\small P(\overline{A}) = 1 - P(A)\), &nbsp; \(\small P(\emptyset) = 0\), &nbsp; \(\small P(A \cup B) = P(A) + P(B) - P(A,B)\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Conditional Probability and Bayes' Rule </span>
+        <p>
+        <b>Conditional probability</b> (if \(\small P(B) > 0\)): \(\small P(A \mid B) = \frac{P(A,B)}{P(B)}\).<br>
+        <b>Chain rule</b>: \(\small P(A,B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)\).<br>
+        <b>Independence</b>: \(\small P(A,B) = P(A)P(B)\), equivalently \(\small P(A \mid B) = P(A)\).<br>
+        <b>Law of total probability</b> (\(\small B_1, B_2\) disjoint, \(\small B_1 \cup B_2 = \Omega\)): \(\small P(A) = P(A \mid B_1)P(B_1) + P(A \mid B_2)P(B_2)\).<br>
+        <b>Bayes' rule</b> (if \(\small P(B) > 0\)): \(\small P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+:::
+
+## Unit 1: Important Formulas
+
+:::{style="font-size: .65em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Expectation, Variance, Covariance </span>
+        <p>
+        <b>Expectation</b>: \(\small E[X] = \sum_x x\,p(x)\) (discrete), &nbsp; \(\small E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx\) (continuous).<br>
+        &nbsp;&nbsp;&nbsp; \(\small E[aX + b] = aE[X] + b\), &nbsp; \(\small E[X + Y] = E[X] + E[Y]\) (always, independent or not).<br><br>
+        <b>Variance</b>: \(\small \operatorname{Var}(X) = E\left[(X - E[X])^2\right] = E[X^2] - (E[X])^2\).<br>
+        &nbsp;&nbsp;&nbsp; \(\small \operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)\).<br><br>
+        <b>Covariance</b>: \(\small \operatorname{Cov}(X,Y) = E\left[(X - E[X])(Y - E[Y])\right] = E[XY] - E[X]E[Y]\).<br>
+        &nbsp;&nbsp;&nbsp; \(\small \operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)\).<br>
+        &nbsp;&nbsp;&nbsp; If \(\small X\) and \(\small Y\) are independent: \(\small E[XY] = E[X]E[Y]\), \(\small \operatorname{Cov}(X,Y) = 0\), and \(\small \operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+:::: {.incremental}
+- If $\small \operatorname{Cov}(X,Y) = 0$, are $\small X$ and $\small Y$ independent?
+::::
+
+:::
+
+:::{.notes}
+Not necessarily. Independence implies zero covariance, but zero covariance does not imply independence. Example: $X$ uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Then $E[XY] = E[X^3] = 0 = E[X]E[Y]$, but $Y$ is completely determined by $X$.
+:::
+
+## Central Limit Theorem
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> The Central Limit Theorem (CLT) </span>
+        <p>
+        Let \(\small X_1, X_2, \dots\) be a sequence of independent and identically distributed random variables, each having mean \(\small \mu\) and variance \(\small \sigma^2\). Let \(\small S_n = \sum_{i=1}^n X_i\). Then
+        $$\small{\frac{S_n - n\mu}{\sigma\sqrt{n}}}$$
+        tends to the standard normal distribution as \(\small n \to \infty\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+__Loosely put__, for large $\small n$:
+
+| Quantity | Approximate distribution | Standardize with |
+|---|:--:|:--:|
+| Sum $\small S_n = X_1 + \dots + X_n$ | $\small N(n\mu,\; n\sigma^2)$ | $\small Z = \frac{S_n - n\mu}{\sigma\sqrt{n}}$ |
+| Average $\small \overline{X}_n = \frac{1}{n}S_n$ | $\small N\left(\mu,\; \frac{\sigma^2}{n}\right)$ | $\small Z = \frac{\overline{X}_n - \mu}{\sigma/\sqrt{n}}$ |
+
+- The $\small X_i$ do **not** need to be normal.
+- The standard deviation of the sum is $\small \sigma\sqrt{n}$, not $\small \sigma n$.
+
+:::
+
+## Unit 1: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    1. Given two discrete random variables \(\small X\) and \(\small Y\) with joint PMF \(\small p_{X,Y}(x,y)\), write out the definition of \(\small E[X+Y]\). Use it to show that \(\small E[X+Y] = E[X] + E[Y]\).
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    2. Let \(\small X_1, X_2, \dots\) be i.i.d. random variables with mean \(\small \mu\) and variance \(\small \sigma^2\), and let \(\small S_n = \sum_{i=1}^n X_i\).<br>
+    &nbsp;&nbsp;&nbsp; a. As \(\small n \to \infty\), what does the distribution of \(\small \frac{S_n - n\mu}{\sigma\sqrt{n}}\) converge to?<br>
+    &nbsp;&nbsp;&nbsp; b. You roll a fair six-sided die 100 times. What distribution does the total \(\small S_{100}\) approximately follow?
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+1. $$E[X+Y] = \sum_x \sum_y (x + y)\, p_{X,Y}(x,y) = \sum_x x \sum_y p_{X,Y}(x,y) + \sum_y y \sum_x p_{X,Y}(x,y) = \sum_x x\, p_X(x) + \sum_y y\, p_Y(y) = E[X] + E[Y].$$
+The inner sums are the marginal PMFs. No independence is needed.
+
+2a. The standard normal distribution $N(0, 1)$, no matter what distribution the $X_i$ have (as long as the mean and variance are finite).
+
+2b. One roll has $\mu = 3.5$ and $\sigma^2 = E[X^2] - \mu^2 = \frac{91}{6} - 3.5^2 = \frac{35}{12}$. So
+$$S_{100} \approx N\left(100 \cdot 3.5,\; 100 \cdot \tfrac{35}{12}\right) = N(350,\; 291.67), \quad \text{standard deviation} \approx 17.1.$$
+:::
+
+## Unit 1: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    3. A laptop manufacturer knows that 2% of its batteries are defective. A quality-control test flags 95% of defective batteries, but it also flags 10% of batteries that are fine.<br><br>
+    &nbsp;&nbsp;&nbsp; a. What is the probability that a randomly chosen battery is flagged?<br>
+    <br>
+    <br>
+    <br>
+    <br>
+    &nbsp;&nbsp;&nbsp; b. A battery is flagged. What is the probability that it is actually defective?<br>
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+Let $D$ = defective, $F$ = flagged. $P(D) = 0.02$, $P(F \mid D) = 0.95$, $P(F \mid \overline{D}) = 0.10$.
+
+a. Law of total probability:
+$$P(F) = P(F \mid D)P(D) + P(F \mid \overline{D})P(\overline{D}) = 0.95 \cdot 0.02 + 0.10 \cdot 0.98 = 0.019 + 0.098 = 0.117.$$
+
+b. Bayes' rule:
+$$P(D \mid F) = \frac{P(F \mid D)P(D)}{P(F)} = \frac{0.019}{0.117} \approx 0.162.$$
+Only about 16% of flagged batteries are defective, because defects are rare and most flags come from the many good batteries.
+:::
+
+## Unit 2: Important Concepts
+
+- Column-stochastic transition matrices: $P_{ij}$ is the probability of moving from state $j$ to state $i$
+- Steady states ($P\pi = \pi$) and the **detailed balance equations**
+- Using detailed balance to find a steady state
+
+---
+
+- The Viterbi algorithm's auxiliary matrices $C$ and $D$
+- The forward and backward passes of Viterbi
+
+## Unit 2: Important Formulas
+
+:::{style="font-size: .62em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Markov Chains </span>
+        <p>
+        <b>Transition matrix</b>: \(\small P_{ij} = P(X_{n+1} = i \mid X_n = j)\) (column \(\small j\) = "from", row \(\small i\) = "to"); columns sum to 1.<br>
+        <b>Distribution over states</b>: \(\small \mathbf{x}_{n+1} = P\mathbf{x}_n\), &nbsp; \(\small \mathbf{x}_n = P^n\mathbf{x}_0\).<br>
+        <b>Steady state</b>: \(\small P\boldsymbol{\pi} = \boldsymbol{\pi}\) with \(\small \sum_i \pi_i = 1\). Solve \(\small (P - I)\boldsymbol{\pi} = \mathbf{0}\).<br>
+        <b>Detailed balance</b>: \(\small \pi_i P_{ji} = \pi_j P_{ij}\) for all \(\small i, j\) \(\small \Rightarrow\) \(\small \boldsymbol{\pi}\) is a steady state (sufficient, not necessary).<br>
+        <b>Convergence</b>: regular (irreducible and aperiodic) \(\small \Rightarrow\) unique steady state, and \(\small P^k\mathbf{x}_0 \to \boldsymbol{\pi}\) for every \(\small \mathbf{x}_0\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> HMMs and the Viterbi Algorithm </span>
+        <p>
+        \(\small A_{ij} = P(\text{state } q_i \text{ at } n+1 \mid \text{state } q_j \text{ at } n)\), &nbsp;
+        \(\small B_{ij} = P(\text{observation } v_i \mid \text{state } q_j)\), &nbsp;
+        \(\small \pi_i = P(x_0 = q_i)\).<br>
+        <b>Joint probability</b>: \(\small P(O, X) = P(x_0)\prod_{n=1}^{T-1} P(x_n \mid x_{n-1}) \prod_{n=0}^{T-1} P(o_n \mid x_n)\).<br><br>
+        <b>1. Initialization:</b> \(\small C_{i1} = B_{\text{cindex}(o_0)\,i}\;\pi_i\), &nbsp; \(\small D_{i1} = 0\).<br>
+        <b>2. Forward pass</b> (\(\small t = 2, \dots, T\)):
+        \(\small C_{it} = \max_j B_{\text{cindex}(o_{t-1})\,i}\, A_{ij}\, C_{j,t-1}\), &nbsp;
+        \(\small D_{it} = \operatorname{argmax}_j B_{\text{cindex}(o_{t-1})\,i}\, A_{ij}\, C_{j,t-1}\).<br>
+        <b>3. Backward pass:</b> the last state is \(\small \operatorname{argmax}_i C_{iT}\); then follow \(\small D\) backwards to column 1.
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+:::
+
+:::{.notes}
+$\text{cindex}(o_t)$ is the row of $B$ that corresponds to observation $o_t$. $B$ has one row per possible observation, so $B_{\text{cindex}(o_t)\,i} = P(o_t \mid x_t = q_i)$ is the probability of the actual observation given hidden state $q_i$.
+
+Example (umbrella problem): rows of $B$ are ordered (no umbrella, umbrella). On day 1 the housemate had no umbrella, $o_0 = 0$, so $\text{cindex}(o_0) = 1$ and $C_{i1} = B_{1i}\,\pi_i$.
+:::
+
+## Unit 2: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    1. Each day a student studies in the Library (1), their Dorm (2), or a Café (3). The next day's location depends only on today's:
+    <table style="margin: auto; text-align: center; font-size: 0.9em;">
+      <tr><th>today \ tomorrow</th><th>&nbsp; Library &nbsp;</th><th>&nbsp; Dorm &nbsp;</th><th>&nbsp; Café &nbsp;</th></tr>
+      <tr><th>Library</th><td>0.5</td><td>0.3</td><td>0.2</td></tr>
+      <tr><th>Dorm</th><td>0.4</td><td>0.4</td><td>0.2</td></tr>
+      <tr><th>Café</th><td>0.3</td><td>0.3</td><td>0.4</td></tr>
+    </table>
+    <br>
+    a. Write down the transition matrix \(\small P\) (using our column convention).<br>
+    b. The student studies in the Library today. What is the probability they study in the Café two days from now?<br>
+    c. Does \(\small \mathbf{x}_n\) converge for every initial distribution? Find the steady state \(\small \boldsymbol{\pi}\).
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. Each _row_ of the table is a "from" state, so it becomes a _column_ of $P$:
+$$P = \begin{bmatrix} 0.5 & 0.4 & 0.3\\ 0.3 & 0.4 & 0.3\\ 0.2 & 0.2 & 0.4 \end{bmatrix}.$$
+
+b. $\mathbf{x}_0 = [1, 0, 0]^T$, so $\mathbf{x}_1 = P\mathbf{x}_0 = [0.5, 0.3, 0.2]^T$ and
+$$\mathbf{x}_2 = P\mathbf{x}_1 = [0.43,\; 0.33,\; 0.24]^T.$$
+The probability of the Café in two days is $0.24$.
+
+c. Yes. Every entry of $P$ is positive, so the chain is regular: it has a unique steady state and $\mathbf{x}_n \to \boldsymbol{\pi}$ from any start. Solve $(P - I)\boldsymbol{\pi} = \mathbf{0}$:
+row 2: $0.3\pi_1 - 0.6\pi_2 + 0.3\pi_3 = 0$; row 3: $0.2\pi_1 + 0.2\pi_2 - 0.6\pi_3 = 0$. With $\pi_1 + \pi_2 + \pi_3 = 1$:
+$$\boldsymbol{\pi} = \left(\tfrac{5}{12},\; \tfrac{1}{3},\; \tfrac{1}{4}\right).$$
+Detailed balance does **not** hold here ($\pi_1 P_{21} = 0.125 \neq \pi_2 P_{12} \approx 0.133$), so it cannot be used to find $\boldsymbol{\pi}$. A steady state does not need detailed balance.
+:::
+
+## Unit 2: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    2. A printer holds 0, 1, or 2 jobs. Each minute the number of jobs changes according to the state-transition diagram below.
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+```{dot}
+//| fig-width: 6
+//| fig-height: 1.4
+digraph MC {
+  rankdir=LR;
+  node [shape=circle, fontsize=18, width=0.6, fixedsize=true];
+  edge [fontsize=14];
+  0 -> 0 [label="0.6"];
+  0 -> 1 [label="0.4"];
+  1 -> 0 [label="0.3"];
+  1 -> 1 [label="0.4"];
+  1 -> 2 [label="0.3"];
+  2 -> 1 [label="0.5"];
+  2 -> 2 [label="0.5"];
+}
+```
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    a. Write down the transition matrix \(\small P\) (states ordered 0, 1, 2).<br>
+    b. Use detailed balance to find the steady state \(\small \boldsymbol{\pi}\).<br>
+    c. In the long run, what fraction of minutes is the printer idle? Does this answer depend on how many jobs the printer starts with?
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. Column $j$ = "from state $j$":
+$$P = \begin{bmatrix} 0.6 & 0.3 & 0\\ 0.4 & 0.4 & 0.5\\ 0 & 0.3 & 0.5 \end{bmatrix}.$$
+
+b. Detailed balance $\pi_i P_{ji} = \pi_j P_{ij}$ for each pair of neighbors:
+$\pi_0 \cdot 0.4 = \pi_1 \cdot 0.3 \Rightarrow \pi_1 = \frac{4}{3}\pi_0$; &nbsp; $\pi_1 \cdot 0.3 = \pi_2 \cdot 0.5 \Rightarrow \pi_2 = \frac{3}{5}\pi_1 = \frac{4}{5}\pi_0$.
+So $\boldsymbol{\pi} \propto (1, \frac{4}{3}, \frac{4}{5}) \propto (15, 20, 12)$, and normalizing gives
+$$\boldsymbol{\pi} = \left(\tfrac{15}{47},\; \tfrac{20}{47},\; \tfrac{12}{47}\right) \approx (0.319,\; 0.426,\; 0.255).$$
+
+c. $\pi_0 = \frac{15}{47} \approx 32\%$ of minutes. It does not depend on the start: the chain is irreducible and every state has a self-loop (aperiodic), so it is regular and converges to $\boldsymbol{\pi}$ from any $\mathbf{x}_0$.
+:::
+
+## Unit 2: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    3. A web server is either Healthy (H) or Overloaded (O), but we only see whether each request is Fast (F) or Slow (S).
+    <table style="margin: auto; text-align: center; font-size: 0.9em;">
+      <tr><th>state \ response</th><th>&nbsp; Fast &nbsp;</th><th>&nbsp; Slow &nbsp;</th></tr>
+      <tr><th>Healthy</th><td>0.8</td><td>0.2</td></tr>
+      <tr><th>Overloaded</th><td>0.3</td><td>0.7</td></tr>
+    </table>
+    <br>
+    A healthy server stays healthy with probability 0.9. An overloaded server stays overloaded with probability 0.7. When monitoring starts, the server is healthy with probability 0.8.<br><br>
+    a. Define \(\small \boldsymbol{\pi}, A, B,\) and \(\small O\) for the observations <b>Slow, Slow, Fast</b>. List Healthy first and Fast first.<br>
+    b. Run the Viterbi algorithm: fill in \(\small C\) and \(\small D\), then perform the backward pass.<br>
+    c. Which state has the larger entry in column 2 of \(\small C\)? Is that the state on the Viterbi path at time 2?
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. States: 1 = H, 2 = O. Observation rows: 1 = Fast, 2 = Slow.
+$$\boldsymbol{\pi} = \begin{bmatrix}0.8\\0.2\end{bmatrix}, \quad A = \begin{bmatrix}0.9 & 0.3\\0.1 & 0.7\end{bmatrix}, \quad B = \begin{bmatrix}0.8 & 0.3\\0.2 & 0.7\end{bmatrix}, \quad O = (S, S, F).$$
+
+b. Initialization (Slow, row 2 of $B$): $C_{11} = 0.2 \cdot 0.8 = 0.16$, $C_{21} = 0.7 \cdot 0.2 = 0.14$.
+
+Column 2 (Slow): $C_{12} = 0.2 \cdot \max\{0.9 \cdot 0.16,\; 0.3 \cdot 0.14\} = 0.2 \cdot 0.144 = 0.0288$, $D_{12} = 1$.
+$C_{22} = 0.7 \cdot \max\{0.1 \cdot 0.16,\; 0.7 \cdot 0.14\} = 0.7 \cdot 0.098 = 0.0686$, $D_{22} = 2$.
+
+Column 3 (Fast, row 1 of $B$): $C_{13} = 0.8 \cdot \max\{0.9 \cdot 0.0288,\; 0.3 \cdot 0.0686\} = 0.8 \cdot 0.02592 = 0.020736$, $D_{13} = 1$.
+$C_{23} = 0.3 \cdot \max\{0.1 \cdot 0.0288,\; 0.7 \cdot 0.0686\} = 0.3 \cdot 0.04802 = 0.014406$, $D_{23} = 2$.
+$$C = \begin{bmatrix}0.16 & 0.0288 & 0.020736\\0.14 & 0.0686 & 0.014406\end{bmatrix}, \quad D = \begin{bmatrix}0 & 1 & 1\\0 & 2 & 2\end{bmatrix}.$$
+Backward pass: the largest entry in column 3 is $C_{13}$, so $x_2 = H$. $D_{13} = 1 \Rightarrow x_1 = H$. $D_{12} = 1 \Rightarrow x_0 = H$. Viterbi path: **(H, H, H)**.
+
+c. $C_{22} = 0.0686 > C_{12} = 0.0288$, so Overloaded has the larger entry, but the Viterbi path is Healthy at time 2. You must trace back through $D$, not pick the largest entry in each column.
+:::
+
+## Unit 3: Important Concepts 
+
+- **Maximum likelihood estimation**:
+  - Building the likelihood from a PMF that depends on a parameter
+  - Taking the log-likelihood, differentiating, and solving
+  - Translating a word problem into a PMF
+- **Method of moments** using the first moment
+- **Confidence intervals** for the mean with known variance $\sigma^2$:
+  - Finding $z_{\alpha/2}$ from the normal table for **any** confidence level, not just 95%
+
+
+## Unit 3: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    Suppose that \(\small X\) is a discrete random variable with the probability mass function given by the table below.
+    <table style="margin: auto; text-align: center; font-size: 0.9em;">
+      <tr><th>\(\small x\)</th><td>&nbsp; \(\small -2\) &nbsp;</td><td>&nbsp; \(\small -1\) &nbsp;</td><td>&nbsp; \(\small 0\) &nbsp;</td><td>&nbsp; \(\small 2\) &nbsp;</td></tr>
+      <tr><th>\(\small p(x;\theta)\)</th><td>\(\small \frac{\theta}{2}\)</td><td>\(\small \frac{\theta}{2}\)</td><td>\(\small 1 - 2\theta\)</td><td>\(\small \theta\)</td></tr>
+    </table>
+    <br>
+    Here, \(\small 0 \leq \theta \leq \frac{1}{2}\) is a parameter. Five independent observations are made from this distribution: \(\small X_s = \{0, 0, 2, -1, 0\}\).<br><br>
+    a. Find the likelihood function \(\small p(X_s; \theta)\).<br>
+    b. Find the log-likelihood function \(\small \log p(X_s; \theta)\).<br>
+    c. Find the maximum likelihood estimate \(\small \hat{\theta}_{MLE}\).<br>
+    d. Find the first true moment \(\small \mu_1\) and the first sample moment \(\small \hat{\mu}_1\). Use them to find the method of moments estimate \(\small \hat{\theta}_{MoM}\).
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+Count the data: $0$ appears 3 times, $-1$ once, $2$ once.
+
+a. Multiply one PMF value per observation:
+$$p(X_s; \theta) = (1 - 2\theta)^3 \cdot \frac{\theta}{2} \cdot \theta = \frac{(1 - 2\theta)^3\,\theta^2}{2}.$$
+
+b. $$\log p(X_s; \theta) = 3\log(1 - 2\theta) + 2\log\theta - \log 2.$$
+
+c. Differentiate and set to 0:
+$$\frac{d}{d\theta}\log p(X_s; \theta) = \frac{-6}{1 - 2\theta} + \frac{2}{\theta} = 0 \;\Rightarrow\; 2(1 - 2\theta) = 6\theta \;\Rightarrow\; \hat{\theta}_{MLE} = \frac{1}{5}.$$
+(The likelihood is 0 at both ends $\theta = 0$ and $\theta = \frac{1}{2}$, so this critical point is the maximum.)
+
+d. $$\mu_1 = E[X] = -2 \cdot \frac{\theta}{2} + (-1) \cdot \frac{\theta}{2} + 0 \cdot (1 - 2\theta) + 2\theta = -\frac{3}{2}\theta + 2\theta = \frac{\theta}{2}, \qquad \hat{\mu}_1 = \frac{0 + 0 + 2 - 1 + 0}{5} = \frac{1}{5}.$$
+Setting $\mu_1 = \hat{\mu}_1$: $\frac{\theta}{2} = \frac{1}{5} \Rightarrow \hat{\theta}_{MoM} = \frac{2}{5}$.
+
+The two methods give different estimates from the same data.
+:::
+
+## Unit 4: Important Concepts
+
+- **Bayes tables**: prior, likelihood, unnormalized posterior, normalizing constant, posterior
+  - Uniform priors over a grid of hypotheses
+- **MAP** estimate (L27) and **MMSE** estimate (posterior mean)
+- Bayesian vs. frequentist views: what is treated as fixed and what as random
+- **Probability of superiority** for discrete random variables, such as dice
+
+--- 
+
+- **Naive Bayes** :
+  - The "naive" (conditional independence) assumption.
+  - Classifying with two or more classes, using only the words included in a document.
+  - The MAP classification.
+- **Bayesian bandits and Thompson sampling**:
+  - The steps of Thompson sampling
+  - Reading posterior distributions to judge which machine is most likely to be selected next
+- **Monte Carlo Simulation**:
+  - The accept-reject method and how it relates to Monte Carlo simulation
+
+## Unit 4: Important Formulas
+
+:::{style="font-size: .65em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Bayesian Updating </span>
+        <p>
+        If \(\small P(D) > 0\): \(\small P(H \mid D) = \frac{P(D \mid H)\,P(H)}{P(D)}\) &nbsp; (posterior = likelihood \(\small \times\) prior / total probability of the data).<br>
+        <b>Bayes table</b>: hypothesis | prior | likelihood | unnormalized posterior (prior \(\small \times\) likelihood) | posterior (unnormalized / sum).<br>
+        <b>MAP estimate</b>: the hypothesis with the largest posterior. &nbsp; <b>MMSE estimate</b>: the posterior mean \(\small \hat{\theta} = E[\theta \mid D]\).
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="purple-box">
+     <span class="label"> Probability of Superiority </span>
+        <p>
+        For discrete random variables \(\small X\) and \(\small Y\), the probability of superiority of \(\small X\) over \(\small Y\) is
+        $$\small{P(X > Y) = \sum_{x} \sum_{y < x} p(x)\,p(y).}$$
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+
+- **Naive Bayes** assumes the features (words) are conditionally independent given the class, so their likelihoods multiply.
+- **Thompson sampling**: (1) uniform prior for each machine, (2) sample win probabilities from the prior, (3) decide which machine to play, (4) play, (5) Bayesian update, (6) sample win probabilities, (7) repeat steps 3-6.
+
+:::
+
+## Unit 4: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    1. A bowl contains <b>two</b> type A coins and <b>one</b> type B coin. When a type A coin is flipped, it comes up heads with probability \(\small \frac{1}{4}\), whereas when a type B coin is flipped, it comes up heads with probability \(\small \frac{3}{4}\). A coin is randomly chosen from the bowl and flipped. Given that the flip landed on heads, what is the probability that it was a type A coin? Use a Bayes table.
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+| Hypothesis | Prior | Likelihood $P(\text{H} \mid \cdot)$ | Unnorm. post. | Posterior |
+|---|:--:|:--:|:--:|:--:|
+| Coin A | $2/3$ | $1/4$ | $1/6$ | $\mathbf{2/5}$ |
+| Coin B | $1/3$ | $3/4$ | $1/4$ | $3/5$ |
+| Total | 1 | | $5/12$ | 1 |
+
+The normalizing constant is $P(\text{heads}) = \frac{1}{6} + \frac{1}{4} = \frac{5}{12}$, so $P(A \mid \text{heads}) = \frac{1/6}{5/12} = \frac{2}{5}$.
+Type A coins are more common, but heads is much more likely with coin B, so the posterior favors B.
+:::
+
+## Unit 4: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    2. Consider the following Bayes table:
+    <table style="margin: auto; text-align: center; font-size: 0.9em;">
+      <tr><th>Hypothesis</th><th>&nbsp; Prior &nbsp;</th><th>&nbsp; Likelihood &nbsp;</th><th>&nbsp; Unnorm. post. &nbsp;</th><th>&nbsp; Posterior &nbsp;</th></tr>
+      <tr><td>\(\small H_1: \theta = 5\)</td><td>\(\small \frac{1}{2}\)</td><td>\(\small \frac{1}{5}\)</td><td></td><td></td></tr>
+      <tr><td>\(\small H_2: \theta = 6\)</td><td>\(\small \frac{1}{2}\)</td><td>\(\small \frac{1}{6}\)</td><td></td><td></td></tr>
+    </table>
+    <br>
+    a. Complete the table.<br>
+    b. Is the prior informative?<br>
+    c. Find the MAP estimate of \(\small \theta\).<br>
+    d. Find the MMSE estimate of \(\small \theta\).
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. Unnormalized posteriors: $\frac{1}{2} \cdot \frac{1}{5} = \frac{1}{10}$ and $\frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12}$. Their sum is $\frac{11}{60}$, so the posteriors are $\frac{1/10}{11/60} = \frac{6}{11}$ and $\frac{1/12}{11/60} = \frac{5}{11}$.
+
+b. No. It is a uniform prior: both hypotheses get the same prior probability.
+
+c. $\hat{\theta}_{MAP} = 5$, the hypothesis with the largest posterior ($\frac{6}{11}$).
+
+d. The posterior mean:
+$$\hat{\theta}_{MMSE} = 5 \cdot \frac{6}{11} + 6 \cdot \frac{5}{11} = \frac{60}{11} \approx 5.45.$$
+The MMSE estimate does not have to be one of the hypotheses.
+:::
+
+## Unit 4: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    3. Let \(\small X\) be the roll of a fair six-sided die and \(\small Y\) the roll of a fair four-sided die, rolled independently.<br><br>
+    a. Find the probability of superiority of \(\small X\) over \(\small Y\), \(\small P(X > Y)\).<br>
+    b. Find \(\small P(X = Y)\) and \(\small P(Y > X)\).
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. $p(x) = \frac{1}{6}$ and $P(Y < x) = \frac{\min(x - 1,\, 4)}{4}$:
+$$P(X > Y) = \sum_{x=1}^{6} \frac{1}{6}\, P(Y < x) = \frac{1}{6}\left(0 + \frac{1}{4} + \frac{2}{4} + \frac{3}{4} + 1 + 1\right) = \frac{1}{6} \cdot \frac{7}{2} = \frac{7}{12} \approx 0.583.$$
+
+b. Ties happen for $x = y \in \{1, 2, 3, 4\}$: $P(X = Y) = 4 \cdot \frac{1}{6} \cdot \frac{1}{4} = \frac{1}{6}$.
+Then $P(Y > X) = 1 - \frac{7}{12} - \frac{1}{6} = \frac{1}{4}$.
+:::
+
+## Unit 4: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    4. You are building an email classifier to distinguish between work emails and personal emails based on word usage. The classifier focuses only on words included in the email. You've analyzed your inbox and found:
+    <ul>
+    <li>60% of emails are work-related, 40% are personal</li>
+    <li>The word "meeting" appears in 50% of work emails and 10% of personal emails</li>
+    <li>The word "urgent" appears in 30% of work emails and 5% of personal emails</li>
+    <li>The word "dinner" appears in 20% of personal emails and 5% of work emails</li>
+    </ul>
+    a. An email contains the words "meeting" and "dinner." Use Naive Bayes to find \(\small P(\text{work} \mid \text{meeting}, \text{dinner})\).<br>
+    b. Explain why the naive Bayes assumption might be violated in this problem.
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. (Done in lecture.) Use only the words that appear, multiplying their likelihoods:
+
+| Class | Prior | $P(\text{meeting} \mid \cdot)$ | $P(\text{dinner} \mid \cdot)$ | Unnorm. post. | Posterior |
+|---|:--:|:--:|:--:|:--:|:--:|
+| Work | 0.6 | 0.5 | 0.05 | 0.015 | 0.652 |
+| Personal | 0.4 | 0.1 | 0.20 | 0.008 | 0.348 |
+
+$P(\text{work} \mid \text{meeting}, \text{dinner}) = \frac{0.015}{0.023} \approx 0.652$. MAP classification: work.
+
+b. Naive Bayes assumes the words are independent _given the class_: $P(\text{meeting}, \text{dinner} \mid \text{work}) = P(\text{meeting} \mid \text{work})\,P(\text{dinner} \mid \text{work})$. Real words are not like that. "Meeting" and "dinner" often appear together ("let's have a dinner meeting with the client"), so in a work email that already contains "dinner," "meeting" is more likely than 50%. Likewise "meeting" and "urgent" tend to co-occur ("urgent: meeting moved to 3pm"). When words are dependent, multiplying their individual probabilities misstates the true joint probability, so the posterior can be off. It often still picks the right class, which is why naive Bayes works well in practice.
+:::
+
+## Unit 4: Practice Problems
+
+:::{style="font-size: .75em"}
+
+```{python}
+from IPython.core.display import HTML
+
+def generate_html():
+    return r"""
+    <div class="blue-box">
+        <p>
+    5. You use Thompson sampling to choose between several slot machines.<br><br>
+    a. List the steps of Thompson sampling.<br>
+    b. How does Thompson sampling balance exploration and exploitation?
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+        </p>
+    </div>
+    """
+html_content = generate_html()
+display(HTML(html_content))
+```
+:::
+
+:::{.notes}
+a. (1) Set up the prior: uniform for each machine. (2) Sample win probabilities based on the prior. (3) Decide which machine to play (the one with the largest sampled win probability). (4) Play. (5) Perform the Bayesian update. (6) Sample win probabilities from the updated posteriors. (7) Repeat steps 3-6.
+
+b. Each round we play the machine whose _sampled_ win probability is largest. A machine with a high posterior mean is usually sampled highest, so we exploit it. A machine we have played little has a wide posterior, so it sometimes draws a high sample and gets played, which is exploration. As data comes in, the posteriors narrow and play concentrates on the machine with the highest win probability.
+:::
